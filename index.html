@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="IRONFORGE Gym — Where Champions Are Built. Premium fitness facility with state-of-the-art equipment, expert trainers and proven results."/>
+<title>IRONFORGE — Where Champions Are Built</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ============================================================
+   ROOT & RESET
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:   #050505;
+  --void:    #080808;
+  --dark:    #0f0f0f;
+  --steel:   #141414;
+  --iron:    #1a1a1a;
+  --plate:   #222222;
+  --red:     #e8151a;
+  --red-dim: rgba(232,21,26,0.6);
+  --red-glow:rgba(232,21,26,0.15);
+  --orange:  #ff6b00;
+  --white:   #f0f0f0;
+  --grey:    #888888;
+  --grey2:   #555555;
+  --border:  rgba(232,21,26,0.18);
+  --border2: rgba(255,255,255,0.06);
+  --font-display: 'Bebas Neue', 'Impact', sans-serif;
+  --font-cond:    'Barlow Condensed', sans-serif;
+  --font-body:    'Barlow', sans-serif;
+  --ease:  cubic-bezier(0.16,1,0.3,1);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font-body);background:var(--black);color:var(--white);line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{display:block;width:100%;object-fit:cover}
+button{font-family:var(--font-body);cursor:pointer;border:none;outline:none}
+input,select,textarea{font-family:var(--font-body);font-size:16px!important}
+@media(hover:none){#cursor{display:none!important}body{cursor:auto}button{cursor:pointer}}
+
+/* ============================================================
+   CUSTOM CURSOR
+   ============================================================ */
+#cursor{position:fixed;top:0;left:0;z-index:9999;pointer-events:none}
+#cdot{width:6px;height:6px;border-radius:50%;background:var(--red);position:absolute;transform:translate(-50%,-50%);transition:width .15s,height .15s}
+#cring{width:32px;height:32px;border-radius:50%;border:1px solid var(--red-dim);position:absolute;transform:translate(-50%,-50%);transition:width .3s var(--ease),height .3s var(--ease)}
+body.ch #cdot{width:10px;height:10px}
+body.ch #cring{width:50px;height:50px;border-color:var(--red)}
+
+/* ============================================================
+   LOADER
+   ============================================================ */
+#loader{position:fixed;inset:0;z-index:10000;background:var(--black);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.5rem;transition:opacity 1s,visibility 1s}
+#loader.done{opacity:0;visibility:hidden}
+.ld-bar-wrap{width:220px;height:2px;background:rgba(255,255,255,.08)}
+.ld-bar{height:100%;background:var(--red);width:0;animation:ldFill 2.2s var(--ease) forwards}
+@keyframes ldFill{to{width:100%}}
+.ld-name{font-family:var(--font-display);font-size:3.5rem;letter-spacing:.15em;color:var(--white);animation:ldPulse 1.5s ease infinite}
+.ld-sub{font-size:.72rem;letter-spacing:.45em;text-transform:uppercase;color:var(--grey)}
+@keyframes ldPulse{0%,100%{opacity:.4}50%{opacity:1}}
+.ld-percent{font-family:var(--font-display);font-size:1.2rem;color:var(--red);letter-spacing:.1em}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.on{opacity:1;transform:none}
+.reveal-l{opacity:0;transform:translateX(-50px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal-l.on{opacity:1;transform:none}
+.reveal-r{opacity:0;transform:translateX(50px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal-r.on{opacity:1;transform:none}
+.stag>*{opacity:0;transform:translateY(28px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.stag.on>*:nth-child(1){opacity:1;transform:none;transition-delay:.04s}
+.stag.on>*:nth-child(2){opacity:1;transform:none;transition-delay:.12s}
+.stag.on>*:nth-child(3){opacity:1;transform:none;transition-delay:.20s}
+.stag.on>*:nth-child(4){opacity:1;transform:none;transition-delay:.28s}
+.stag.on>*:nth-child(5){opacity:1;transform:none;transition-delay:.36s}
+.stag.on>*:nth-child(6){opacity:1;transform:none;transition-delay:.44s}
+.stag.on>*:nth-child(7){opacity:1;transform:none;transition-delay:.52s}
+.stag.on>*:nth-child(8){opacity:1;transform:none;transition-delay:.60s}
+
+/* ============================================================
+   SHARED
+   ============================================================ */
+.sec{padding:7rem 5rem}
+.inner{max-width:1200px;margin:0 auto}
+.eyebrow{font-family:var(--font-cond);font-size:.78rem;letter-spacing:.5em;text-transform:uppercase;color:var(--red);margin-bottom:.6rem;font-weight:400}
+.sec-title{font-family:var(--font-display);font-size:clamp(2.8rem,6vw,5.5rem);line-height:.92;color:var(--white);margin-bottom:1.2rem;letter-spacing:.04em}
+.sec-title span{color:var(--red)}
+.red-rule{display:flex;align-items:center;gap:1rem;margin:1.4rem 0}
+.red-rule::before{content:'';width:40px;height:2px;background:var(--red)}
+.red-rule::after{content:'';flex:1;height:1px;background:rgba(232,21,26,.15)}
+.btn-red{display:inline-block;background:var(--red);color:var(--white);padding:1rem 2.8rem;font-family:var(--font-cond);font-size:.92rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;transition:background .3s,transform .2s,box-shadow .3s;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 100%,0 100%)}
+.btn-red:hover{background:var(--orange);transform:translateY(-2px);box-shadow:0 12px 40px rgba(232,21,26,.4)}
+.btn-outline-red{display:inline-block;border:2px solid var(--red);color:var(--red);padding:1rem 2.8rem;font-family:var(--font-cond);font-size:.92rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;transition:all .3s;background:transparent;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 100%,0 100%)}
+.btn-outline-red:hover{background:var(--red);color:var(--white)}
+.badge{display:inline-block;background:var(--red);color:var(--white);font-family:var(--font-cond);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;padding:.22rem .7rem;font-weight:700}
+.toast{position:fixed;bottom:2rem;right:2rem;z-index:8000;background:var(--iron);border-left:3px solid var(--red);padding:1.2rem 1.8rem;min-width:280px;max-width:380px;transform:translateY(120%);opacity:0;transition:transform .4s var(--ease),opacity .4s}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-title{font-family:var(--font-cond);font-size:1rem;font-weight:700;letter-spacing:.08em;color:var(--red);margin-bottom:.2rem}
+.toast-msg{color:rgba(240,240,240,.65);font-size:.85rem;font-weight:300}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.6rem 5rem;display:flex;align-items:center;justify-content:space-between;transition:all .4s}
+nav.scrolled{background:rgba(5,5,5,.97);backdrop-filter:blur(16px);padding:1rem 5rem;border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--font-display);font-size:1.8rem;letter-spacing:.12em;color:var(--white);display:flex;align-items:center;gap:.5rem}
+.nav-logo-bar{width:4px;height:28px;background:var(--red)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-family:var(--font-cond);font-size:.85rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:rgba(240,240,240,.5);transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:2px;background:var(--red);transition:width .3s var(--ease)}
+.nav-links a:hover{color:var(--white)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{font-family:var(--font-cond);font-size:.82rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;background:var(--red);color:var(--white);padding:.6rem 1.6rem;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 100%,0 100%);transition:background .3s,box-shadow .3s}
+.nav-cta:hover{background:var(--orange);box-shadow:0 6px 25px rgba(232,21,26,.4)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:transparent;padding:4px}
+.hamburger span{width:26px;height:2px;background:var(--white);transition:transform .3s,opacity .3s;display:block}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.mob-menu{display:none;position:fixed;inset:0;background:var(--black);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:2rem;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.mob-menu.open{opacity:1;visibility:visible}
+.mob-menu a{font-family:var(--font-display);font-size:3rem;letter-spacing:.1em;color:var(--white);transition:color .3s}
+.mob-menu a:hover{color:var(--red)}
+.mob-line{width:60px;height:2px;background:var(--border)}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+#hero{min-height:100svh;position:relative;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1800&q=85');background-size:cover;background-position:center 30%;transform:scale(1.07);animation:heroZoom 16s ease forwards}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,rgba(5,5,5,.97) 0%,rgba(5,5,5,.88) 45%,rgba(5,5,5,.4) 75%,rgba(5,5,5,.15) 100%)}
+@keyframes heroZoom{from{transform:scale(1.07)}to{transform:scale(1)}}
+.hero-grid-overlay{position:absolute;inset:0;z-index:1;opacity:.04;background-image:linear-gradient(rgba(232,21,26,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(232,21,26,.5) 1px,transparent 1px);background-size:60px 60px}
+.hero-content{position:relative;z-index:2;padding:0 5rem;max-width:900px}
+.hero-tag{display:inline-flex;align-items:center;gap:.8rem;margin-bottom:2rem;opacity:0;animation:fadeUp .8s var(--ease) 2s forwards}
+.hero-tag-dot{width:8px;height:8px;background:var(--red);animation:tagPulse 2s ease infinite}
+@keyframes tagPulse{0%,100%{opacity:.4;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}
+.hero-tag-text{font-family:var(--font-cond);font-size:.78rem;letter-spacing:.4em;text-transform:uppercase;color:var(--red);font-weight:600}
+h1.hero-title{font-family:var(--font-display);font-size:clamp(4rem,10vw,10rem);line-height:.88;letter-spacing:.04em;color:var(--white);margin-bottom:1.5rem;opacity:0;animation:fadeUp 1s var(--ease) 2.1s forwards}
+h1.hero-title .red-word{color:var(--red);display:block}
+.hero-sub{font-family:var(--font-cond);font-size:1.15rem;font-weight:300;letter-spacing:.06em;color:rgba(240,240,240,.6);max-width:480px;line-height:1.7;margin-bottom:2.5rem;opacity:0;animation:fadeUp .8s var(--ease) 2.3s forwards}
+.hero-btns{display:flex;gap:1.2rem;flex-wrap:wrap;opacity:0;animation:fadeUp .8s var(--ease) 2.5s forwards}
+.hero-scroll{position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:.6rem;opacity:0;animation:fadeUp .8s var(--ease) 3s forwards}
+.scroll-bar{width:2px;height:55px;background:linear-gradient(to bottom,var(--red),transparent);animation:scrollAnim 2s ease infinite}
+@keyframes scrollAnim{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+.scroll-txt{font-family:var(--font-cond);font-size:.65rem;letter-spacing:.35em;text-transform:uppercase;color:var(--grey2)}
+.hero-stats{position:absolute;bottom:0;right:0;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);background:rgba(20,20,20,.92);backdrop-filter:blur(12px);border-top:1px solid var(--border);opacity:0;animation:fadeUp .8s var(--ease) 2.8s forwards}
+.hstat{padding:1.4rem 2rem;border-left:1px solid rgba(255,255,255,.06);text-align:center}
+.hstat-n{font-family:var(--font-display);font-size:2.4rem;color:var(--red);line-height:1;display:block}
+.hstat-l{font-family:var(--font-cond);font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:var(--grey);margin-top:.2rem}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* ============================================================
+   TICKER
+   ============================================================ */
+.ticker{background:var(--red);padding:.75rem 0;overflow:hidden}
+.ticker-track{display:flex;width:max-content;animation:tickerScroll 20s linear infinite;gap:0}
+.ticker-item{display:flex;align-items:center;gap:1.5rem;padding:0 2rem;font-family:var(--font-cond);font-size:.82rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.9);white-space:nowrap}
+.ticker-sep{color:rgba(255,255,255,.4);font-size:.6rem}
+@keyframes tickerScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+#about{background:var(--void);padding:7rem 5rem}
+.about-wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.about-imgs{position:relative}
+.about-main-img{aspect-ratio:3/4;overflow:hidden}
+.about-main-img img{height:100%;filter:brightness(.85)saturate(.9);transition:transform .8s var(--ease),filter .5s}
+.about-main-img:hover img{transform:scale(1.04);filter:brightness(.95)saturate(1)}
+.about-float-img{position:absolute;bottom:-2rem;right:-2.5rem;width:55%;aspect-ratio:4/3;overflow:hidden;border:4px solid var(--black)}
+.about-float-img img{height:100%;filter:brightness(.85);transition:transform .8s var(--ease)}
+.about-float-img:hover img{transform:scale(1.06)}
+.about-red-bar{position:absolute;top:0;left:-1.5rem;width:3px;height:120px;background:linear-gradient(to bottom,var(--red),transparent)}
+.about-year-badge{position:absolute;top:2rem;right:-1rem;width:80px;height:80px;background:var(--red);display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:2}
+.ayb-n{font-family:var(--font-display);font-size:1.8rem;color:var(--white);line-height:1}
+.ayb-l{font-family:var(--font-cond);font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.about-text p{font-size:.98rem;color:rgba(240,240,240,.6);line-height:1.85;margin-bottom:1rem;font-weight:300}
+.about-text p strong{color:var(--white);font-weight:500}
+.about-features{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:2rem 0}
+.af{display:flex;align-items:center;gap:.8rem;padding:.9rem;background:var(--steel);border-left:2px solid var(--red);transition:background .3s}
+.af:hover{background:var(--iron)}
+.af-icon{font-size:1.2rem;flex-shrink:0}
+.af-text{font-family:var(--font-cond);font-size:.85rem;font-weight:600;letter-spacing:.06em;color:var(--white)}
+
+/* ============================================================
+   PROGRAMS
+   ============================================================ */
+#programs{background:var(--dark);padding:7rem 5rem}
+.prog-hd{text-align:center;margin-bottom:4rem}
+.prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:1200px;margin:0 auto}
+.prog-card{position:relative;overflow:hidden;aspect-ratio:3/4;cursor:pointer}
+.prog-card img{width:100%;height:100%;object-fit:cover;filter:brightness(.55)saturate(.8);transition:transform .7s var(--ease),filter .5s}
+.prog-card:hover img{transform:scale(1.08);filter:brightness(.4)saturate(.6)}
+.prog-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,5,5,.95) 0%,rgba(5,5,5,.3) 50%,transparent 100%);transition:background .5s}
+.prog-card:hover .prog-overlay{background:linear-gradient(to top,rgba(5,5,5,.98) 0%,rgba(5,5,5,.7) 60%,rgba(232,21,26,.05) 100%)}
+.prog-content{position:absolute;bottom:0;left:0;right:0;padding:2rem;transform:translateY(10px);transition:transform .4s var(--ease)}
+.prog-card:hover .prog-content{transform:translateY(0)}
+.prog-cat{font-family:var(--font-cond);font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:.5rem}
+.prog-name{font-family:var(--font-display);font-size:2rem;letter-spacing:.06em;color:var(--white);line-height:1;margin-bottom:.8rem}
+.prog-desc{font-size:.85rem;color:rgba(240,240,240,.6);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .4s var(--ease),opacity .4s;opacity:0;font-weight:300}
+.prog-card:hover .prog-desc{max-height:100px;opacity:1}
+.prog-arrow{position:absolute;top:1.5rem;right:1.5rem;width:36px;height:36px;border:1px solid rgba(232,21,26,.4);display:flex;align-items:center;justify-content:center;color:var(--red);font-size:.9rem;transition:all .3s}
+.prog-card:hover .prog-arrow{background:var(--red);color:var(--white);border-color:var(--red)}
+
+/* ============================================================
+   TRAINERS
+   ============================================================ */
+#trainers{background:var(--void);padding:7rem 5rem}
+.trainers-hd{text-align:center;margin-bottom:4rem}
+.trainers-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;max-width:1200px;margin:0 auto}
+.trainer-card{position:relative;overflow:hidden;background:var(--steel)}
+.trainer-img{aspect-ratio:3/4;overflow:hidden}
+.trainer-img img{height:100%;filter:brightness(.8)grayscale(.3);transition:transform .7s var(--ease),filter .5s}
+.trainer-card:hover .trainer-img img{transform:scale(1.06);filter:brightness(.7)grayscale(0)}
+.trainer-info{padding:1.5rem 1.2rem 1.8rem;position:relative}
+.trainer-info::before{content:'';position:absolute;top:0;left:1.2rem;width:30px;height:2px;background:var(--red)}
+.trainer-name{font-family:var(--font-display);font-size:1.4rem;letter-spacing:.06em;color:var(--white);margin-bottom:.2rem}
+.trainer-spec{font-family:var(--font-cond);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red);font-weight:600;margin-bottom:.8rem}
+.trainer-desc{font-size:.82rem;color:var(--grey);line-height:1.6;font-weight:300}
+.trainer-social{display:flex;gap:.6rem;margin-top:1rem}
+.tsoc{width:30px;height:30px;border:1px solid var(--plate);display:flex;align-items:center;justify-content:center;font-size:.68rem;color:var(--grey2);transition:all .3s}
+.tsoc:hover{border-color:var(--red);color:var(--red)}
+
+/* ============================================================
+   STATS / ACHIEVEMENT SECTION
+   ============================================================ */
+#achievements{background:var(--red);padding:5rem;position:relative;overflow:hidden}
+#achievements::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(0,0,0,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.15) 1px,transparent 1px);background-size:40px 40px}
+.ach-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;z-index:1}
+.ach-item{text-align:center;padding:2rem;border-right:1px solid rgba(255,255,255,.15)}
+.ach-item:last-child{border-right:none}
+.ach-n{font-family:var(--font-display);font-size:4.5rem;color:var(--white);line-height:1;display:block}
+.ach-suffix{font-size:2rem;vertical-align:super}
+.ach-l{font-family:var(--font-cond);font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-top:.5rem}
+
+/* ============================================================
+   EQUIPMENT
+   ============================================================ */
+#equipment{background:var(--dark);padding:7rem 5rem}
+.equip-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.equip-imgs{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.equip-img{overflow:hidden}
+.equip-img:nth-child(1){grid-row:span 2}
+.equip-img img{height:100%;min-height:200px;filter:brightness(.75)saturate(.85);transition:transform .7s var(--ease),filter .5s}
+.equip-img:hover img{transform:scale(1.06);filter:brightness(.9)saturate(1)}
+.equip-list{display:flex;flex-direction:column;gap:0}
+.equip-item{display:flex;align-items:center;gap:1.2rem;padding:1.2rem 0;border-bottom:1px solid var(--border2);transition:padding .3s}
+.equip-item:hover{padding-left:.8rem}
+.equip-item-num{font-family:var(--font-display);font-size:1.4rem;color:rgba(232,21,26,.25);width:36px;flex-shrink:0;transition:color .3s}
+.equip-item:hover .equip-item-num{color:var(--red)}
+.equip-item-icon{font-size:1.3rem;flex-shrink:0}
+.equip-item-name{font-family:var(--font-cond);font-size:1rem;font-weight:700;letter-spacing:.06em;color:var(--white);margin-bottom:.1rem}
+.equip-item-desc{font-size:.8rem;color:var(--grey);font-weight:300}
+
+/* ============================================================
+   PRICING
+   ============================================================ */
+#pricing{background:var(--void);padding:7rem 5rem}
+.price-hd{text-align:center;margin-bottom:4rem}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:1100px;margin:0 auto}
+.price-card{background:var(--steel);border:1px solid var(--border2);padding:2.8rem 2.2rem;position:relative;transition:border-color .3s,transform .4s var(--ease)}
+.price-card:hover{border-color:rgba(232,21,26,.35);transform:translateY(-6px)}
+.price-card.hot{border-color:var(--red);background:var(--iron)}
+.hot-label{position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--red);font-family:var(--font-cond);font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:.28rem 1.2rem;white-space:nowrap;color:var(--white)}
+.price-plan{font-family:var(--font-cond);font-size:1rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--grey);margin-bottom:.5rem}
+.price-amount{font-family:var(--font-display);font-size:4rem;color:var(--white);line-height:1}
+.price-amount sup{font-size:1.6rem;vertical-align:super;color:var(--red)}
+.price-period{font-family:var(--font-cond);font-size:.8rem;color:var(--grey);margin-bottom:1.8rem;letter-spacing:.08em}
+.price-div{height:1px;background:var(--border2);margin-bottom:1.8rem}
+.price-list{list-style:none;margin-bottom:2.2rem}
+.price-list li{font-size:.88rem;color:rgba(240,240,240,.7);padding:.5rem 0;display:flex;gap:.8rem;border-bottom:1px solid rgba(255,255,255,.03);font-weight:300}
+.price-list li::before{content:'';flex-shrink:0;width:12px;height:2px;background:var(--red);margin-top:.7rem}
+.price-btn{width:100%;padding:.95rem;font-family:var(--font-cond);font-size:.85rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;background:transparent;border:1px solid rgba(232,21,26,.4);color:var(--red);transition:all .3s;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 100%,0 100%)}
+.price-btn:hover,.price-card.hot .price-btn{background:var(--red);color:var(--white);border-color:var(--red)}
+
+/* ============================================================
+   GALLERY
+   ============================================================ */
+#gallery{background:var(--dark);padding:7rem 5rem}
+.gal-hd{text-align:center;margin-bottom:4rem}
+.gal-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;max-width:1300px;margin:0 auto}
+.gi{overflow:hidden;position:relative;background:var(--steel)}
+.gi:nth-child(1){grid-column:span 8;grid-row:span 2}
+.gi:nth-child(2){grid-column:span 4}
+.gi:nth-child(3){grid-column:span 4}
+.gi:nth-child(4){grid-column:span 4}
+.gi:nth-child(5){grid-column:span 4}
+.gi:nth-child(6){grid-column:span 4}
+.gi img{width:100%;height:100%;min-height:180px;object-fit:cover;filter:brightness(.7)saturate(.85);transition:transform .8s var(--ease),filter .5s}
+.gi:hover img{transform:scale(1.07);filter:brightness(.85)saturate(1.1)}
+.gi-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,5,5,.8)0%,transparent 55%);opacity:0;transition:opacity .4s;display:flex;align-items:flex-end;padding:1.2rem}
+.gi:hover .gi-ov{opacity:1}
+.gi-label{font-family:var(--font-cond);font-size:.95rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--white)}
+
+/* Lightbox */
+#lightbox{position:fixed;inset:0;z-index:5000;background:rgba(5,5,5,.98);display:flex;align-items:center;justify-content:center;padding:2rem;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+#lightbox.open{opacity:1;visibility:visible}
+#lb-img{max-width:90vw;max-height:85vh;width:auto;height:auto;object-fit:contain;transform:scale(.95);transition:transform .4s var(--ease)}
+#lightbox.open #lb-img{transform:scale(1)}
+#lb-close{position:absolute;top:2rem;right:2rem;background:transparent;color:var(--white);font-size:1.4rem;width:44px;height:44px;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;transition:all .3s}
+#lb-close:hover{border-color:var(--red);color:var(--red)}
+
+/* ============================================================
+   TESTIMONIALS
+   ============================================================ */
+#testimonials{background:var(--void);padding:7rem 5rem;overflow:hidden}
+.test-hd{text-align:center;margin-bottom:4rem}
+.test-track{display:flex;gap:1.5rem;width:max-content;animation:testScroll 30s linear infinite}
+.test-track:hover{animation-play-state:paused}
+@keyframes testScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.test-card{width:400px;flex-shrink:0;background:var(--steel);border:1px solid var(--border2);padding:2.2rem;border-top:2px solid var(--red);transition:border-color .3s}
+.test-card:hover{border-color:rgba(232,21,26,.4)}
+.test-stars{color:var(--red);font-size:.82rem;letter-spacing:.15em;margin-bottom:.8rem}
+.test-quote{font-family:var(--font-display);font-size:4rem;color:rgba(232,21,26,.15);line-height:1;margin-bottom:.3rem}
+.test-text{font-size:.92rem;color:rgba(240,240,240,.65);line-height:1.75;margin-bottom:1.5rem;font-weight:300}
+.test-author{display:flex;align-items:center;gap:.9rem}
+.test-av{width:44px;height:44px;border-radius:50%;overflow:hidden;border:2px solid var(--red);flex-shrink:0}
+.test-av img{width:100%;height:100%;object-fit:cover}
+.test-name{font-family:var(--font-cond);font-size:.88rem;font-weight:700;letter-spacing:.06em;color:var(--white)}
+.test-role{font-size:.73rem;color:var(--grey)}
+
+/* ============================================================
+   SCHEDULE / TIMETABLE
+   ============================================================ */
+#schedule{background:var(--dark);padding:7rem 5rem}
+.sched-hd{text-align:center;margin-bottom:4rem}
+.sched-days{display:flex;justify-content:center;flex-wrap:wrap;gap:0;border:1px solid var(--border2);width:fit-content;margin:0 auto 2.5rem}
+.day-btn{font-family:var(--font-cond);font-size:.78rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:.65rem 1.5rem;background:transparent;color:var(--grey);border-right:1px solid var(--border2);transition:all .3s}
+.day-btn:last-child{border-right:none}
+.day-btn.active,.day-btn:hover{background:var(--red);color:var(--white)}
+.sched-table{max-width:1000px;margin:0 auto;border:1px solid var(--border2)}
+.sched-row{display:grid;grid-template-columns:120px 1fr 140px 120px;align-items:center;padding:1.2rem 1.8rem;border-bottom:1px solid var(--border2);transition:background .3s}
+.sched-row:last-child{border-bottom:none}
+.sched-row:hover{background:rgba(232,21,26,.04)}
+.sched-row.header{background:var(--steel);padding:.8rem 1.8rem}
+.sched-time{font-family:var(--font-cond);font-size:.85rem;font-weight:700;color:var(--red);letter-spacing:.08em}
+.sched-class{font-family:var(--font-cond);font-size:1rem;font-weight:700;color:var(--white);letter-spacing:.04em}
+.sched-class-sub{font-size:.78rem;color:var(--grey);font-weight:300}
+.sched-trainer{font-size:.82rem;color:rgba(240,240,240,.6);font-weight:300}
+.sched-spots{font-family:var(--font-cond);font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.spots-open{color:#4caf50}
+.spots-few{color:var(--orange)}
+.spots-full{color:var(--red)}
+.sched-head-txt{font-family:var(--font-cond);font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--grey)}
+
+/* ============================================================
+   CONTACT / JOIN
+   ============================================================ */
+#contact{background:var(--void);padding:7rem 5rem}
+.contact-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1.2fr;gap:6rem}
+.contact-info p{font-size:.98rem;color:rgba(240,240,240,.6);line-height:1.85;margin-bottom:1.5rem;font-weight:300}
+.contact-details{list-style:none;margin-bottom:2rem}
+.contact-details li{display:flex;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--border2);font-size:.9rem;align-items:flex-start}
+.contact-details li:first-child{border-top:1px solid var(--border2)}
+.cd-icon{color:var(--red);font-size:.9rem;min-width:22px;margin-top:.15rem}
+.cd-text{color:rgba(240,240,240,.7);font-weight:300;font-size:.92rem}
+.contact-socials{display:flex;gap:.7rem}
+.csoc{width:40px;height:40px;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:var(--font-cond);font-size:.72rem;color:var(--grey2);transition:all .3s}
+.csoc:hover{border-color:var(--red);color:var(--red)}
+.join-form-wrap{background:var(--steel);border:1px solid var(--border);border-top:2px solid var(--red);padding:2.8rem}
+.join-form{display:flex;flex-direction:column;gap:1.1rem}
+.fg{display:flex;flex-direction:column;gap:.4rem}
+.fg label{font-family:var(--font-cond);font-size:.72rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--grey)}
+.fg input,.fg select,.fg textarea{background:rgba(255,255,255,.04);border:1px solid var(--border2);color:var(--white);padding:.9rem 1.1rem;outline:none;transition:border .3s;-webkit-appearance:none;border-left:2px solid transparent}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:rgba(232,21,26,.3);border-left-color:var(--red)}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(136,136,136,.4)}
+.fg select option{background:var(--steel)}
+.fg textarea{resize:none}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.form-submit{background:var(--red);color:var(--white);padding:1.1rem;font-family:var(--font-cond);font-size:.92rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;transition:background .3s,box-shadow .3s,transform .2s;width:100%;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 100%,0 100%)}
+.form-submit:hover{background:var(--orange);box-shadow:0 12px 35px rgba(232,21,26,.4);transform:translateY(-1px)}
+.form-submit:disabled{opacity:.6;cursor:not-allowed;transform:none}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{background:var(--black);border-top:1px solid var(--border2);padding:5rem 5rem 3rem}
+.footer-top{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem;margin-bottom:4rem}
+.footer-logo-wrap{display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem}
+.footer-logo-bar{width:4px;height:32px;background:var(--red)}
+.footer-logo-text{font-family:var(--font-display);font-size:2rem;letter-spacing:.1em;color:var(--white)}
+.footer-desc{font-size:.85rem;color:var(--grey);font-weight:300;line-height:1.7;max-width:230px;margin-bottom:1.5rem}
+.footer-socs{display:flex;gap:.6rem}
+.footer-soc{width:36px;height:36px;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:var(--font-cond);font-size:.7rem;color:var(--grey2);transition:all .3s}
+.footer-soc:hover{border-color:var(--red);color:var(--red)}
+.footer-col-title{font-family:var(--font-cond);font-size:.72rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--red);margin-bottom:1.2rem}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.footer-links a{font-size:.85rem;color:var(--grey);font-weight:300;transition:color .3s}
+.footer-links a:hover{color:var(--white)}
+.footer-bottom{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:2rem;border-top:1px solid var(--border2);font-size:.78rem;color:var(--grey2)}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:1100px){
+  nav{padding:1.4rem 2.5rem}
+  nav.scrolled{padding:1rem 2.5rem}
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .mob-menu{display:flex}
+  .sec,#about,#programs,#trainers,#equipment,#pricing,#gallery,#testimonials,#schedule,#contact,footer{padding-left:2.5rem;padding-right:2.5rem}
+  #hero{padding:0}
+  .hero-content{padding:0 2.5rem 7rem}
+  .hero-stats{display:none}
+  .hero-scroll{display:none}
+  .about-wrap{grid-template-columns:1fr;gap:3rem}
+  .about-float-img{right:-1rem}
+  .prog-grid{grid-template-columns:1fr 1fr}
+  .trainers-grid{grid-template-columns:1fr 1fr}
+  .ach-inner{grid-template-columns:repeat(2,1fr)}
+  .ach-item:nth-child(odd){border-right:1px solid rgba(255,255,255,.15)}
+  .ach-item:nth-child(2){border-top:1px solid rgba(255,255,255,.15)}
+  .ach-item:nth-child(3){border-top:1px solid rgba(255,255,255,.15)}
+  .equip-inner{grid-template-columns:1fr;gap:3rem}
+  .price-grid{grid-template-columns:1fr;max-width:400px;margin:0 auto}
+  .gi:nth-child(1){grid-column:span 12}
+  .gi:nth-child(n+2){grid-column:span 4}
+  .contact-inner{grid-template-columns:1fr;gap:3rem}
+  .footer-top{grid-template-columns:1fr 1fr;gap:2.5rem}
+  #achievements{padding:4rem 2.5rem}
+  .sched-row{grid-template-columns:100px 1fr 120px 100px;padding:1rem 1.2rem}
+}
+@media(max-width:680px){
+  nav{padding:1rem 1.2rem}
+  nav.scrolled{padding:.8rem 1.2rem}
+  .hero-content{padding:0 1.2rem 5rem}
+  h1.hero-title{font-size:clamp(3.5rem,13vw,5rem)}
+  .hero-btns{flex-direction:column}
+  .btn-red,.btn-outline-red{width:100%;text-align:center;padding:.9rem 1.5rem}
+  #about,#programs,#trainers,#equipment,#pricing,#gallery,#testimonials,#schedule,#contact{padding:4.5rem 1.2rem}
+  footer{padding:4rem 1.2rem 2.5rem}
+  #achievements{padding:3rem 1.2rem}
+  .about-float-img{position:relative;right:auto;bottom:auto;width:100%;border:none;margin-top:.8rem}
+  .about-red-bar{display:none}
+  .about-year-badge{display:none}
+  .about-features{grid-template-columns:1fr}
+  .prog-grid{grid-template-columns:1fr}
+  .prog-card{aspect-ratio:16/9}
+  .trainers-grid{grid-template-columns:1fr 1fr}
+  .ach-inner{grid-template-columns:1fr 1fr}
+  .equip-imgs{grid-template-columns:1fr}
+  .equip-img:nth-child(1){grid-row:span 1}
+  .gal-grid{grid-template-columns:1fr 1fr;gap:6px}
+  .gi,.gi:nth-child(n){grid-column:span 1;aspect-ratio:1;grid-row:span 1}
+  .gi:nth-child(1){grid-column:span 2;aspect-ratio:16/9}
+  .test-card{width:300px;padding:1.6rem}
+  .sched-days{width:100%}
+  .day-btn{flex:1;padding:.6rem .5rem;font-size:.7rem}
+  .sched-row{grid-template-columns:85px 1fr 90px;padding:.9rem 1rem}
+  .sched-spots{display:none}
+  .join-form-wrap{padding:1.5rem}
+  .form-row{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr;gap:2rem}
+  .footer-bottom{flex-direction:column;gap:.4rem;text-align:center}
+  .sec-title{font-size:clamp(2.2rem,9vw,3.5rem)}
+}
+@media(max-width:380px){
+  h1.hero-title{font-size:3.2rem}
+  .trainers-grid{grid-template-columns:1fr}
+  .ach-n{font-size:3rem}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-name">IRONFORGE</div>
+  <div class="ld-sub">Where Champions Are Built</div>
+  <div class="ld-bar-wrap"><div class="ld-bar"></div></div>
+  <div class="ld-percent" id="ldPercent">0%</div>
+</div>
+
+<!-- CURSOR -->
+<div id="cursor"><div id="cdot"></div><div id="cring"></div></div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <button id="lb-close" onclick="closeLB()">✕</button>
+  <img id="lb-img" src="" alt=""/>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="toast-title" id="toast-title"></div>
+  <div class="toast-msg" id="toast-msg"></div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <div class="nav-logo-bar"></div>
+    IRONFORGE
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#trainers">Trainers</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#schedule">Schedule</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Join Now</button>
+  <button class="hamburger" id="hb"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobMenu">
+  <a href="#about" class="ml">About</a>
+  <div class="mob-line"></div>
+  <a href="#programs" class="ml">Programs</a>
+  <div class="mob-line"></div>
+  <a href="#trainers" class="ml">Trainers</a>
+  <div class="mob-line"></div>
+  <a href="#pricing" class="ml">Pricing</a>
+  <div class="mob-line"></div>
+  <a href="#schedule" class="ml">Schedule</a>
+  <div class="mob-line"></div>
+  <a href="#contact" class="ml">Join Now</a>
+</div>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag">
+      <div class="hero-tag-dot"></div>
+      <span class="hero-tag-text">Premium Fitness Facility · Est. 2015</span>
+    </div>
+    <h1 class="hero-title">
+      FORGE
+      <span class="red-word">YOUR</span>
+      LEGEND
+    </h1>
+    <p class="hero-sub">State-of-the-art equipment, elite coaching and a community that pushes you further than you ever thought possible.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-red">Start Free Trial</a>
+      <a href="#programs" class="btn-outline-red">View Programs</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-bar"></div><div class="scroll-txt">Scroll</div></div>
+  <div class="hero-stats">
+    <div class="hstat"><span class="hstat-n" data-target="2400">0</span><div class="hstat-l">Active Members</div></div>
+    <div class="hstat"><span class="hstat-n" data-target="18">0</span><div class="hstat-l">Expert Trainers</div></div>
+    <div class="hstat"><span class="hstat-n" data-target="50">0</span><div class="hstat-l">Weekly Classes</div></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<!-- ============================================================
+     ABOUT
+     ============================================================ -->
+<section id="about">
+  <div class="about-wrap inner">
+    <div class="reveal-l">
+      <div class="about-red-bar"></div>
+      <div class="about-year-badge"><div class="ayb-n">9</div><div class="ayb-l">Years</div></div>
+      <div class="about-main-img">
+        <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800&q=85" alt="Gym interior" loading="lazy"/>
+      </div>
+      <div class="about-float-img">
+        <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=500&q=85" alt="Training" loading="lazy"/>
+      </div>
+    </div>
+    <div class="reveal-r">
+      <p class="eyebrow">Who We Are</p>
+      <h2 class="sec-title">NOT YOUR <span>AVERAGE</span> GYM</h2>
+      <div class="red-rule"></div>
+      <div class="about-text">
+        <p>IRONFORGE was built for people who are <strong>serious about results</strong>. No mirrors full of selfie-takers. No half-hearted effort. Just raw, focused, disciplined training in a facility built for champions.</p>
+        <p>Since 2015, we have helped <strong>over 2,400 members</strong> transform their bodies and their mindset. From beginners taking their first step to competitive athletes pushing their limits — everyone belongs here.</p>
+        <p>Our coaches don't just count your reps. They study your movement, understand your goals, and build programs that actually deliver.</p>
+      </div>
+      <div class="about-features stag">
+        <div class="af"><div class="af-icon">⚡</div><div class="af-text">24/7 Access</div></div>
+        <div class="af"><div class="af-icon">🏋️</div><div class="af-text">Premium Equipment</div></div>
+        <div class="af"><div class="af-icon">🎯</div><div class="af-text">Personal Coaching</div></div>
+        <div class="af"><div class="af-icon">📊</div><div class="af-text">Progress Tracking</div></div>
+        <div class="af"><div class="af-icon">🥤</div><div class="af-text">Nutrition Bar</div></div>
+        <div class="af"><div class="af-icon">🚿</div><div class="af-text">Luxury Changing Rooms</div></div>
+      </div>
+      <div style="height:2rem"></div>
+      <a href="#contact" class="btn-red">Get Started Today</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROGRAMS
+     ============================================================ -->
+<section id="programs">
+  <div class="prog-hd reveal">
+    <p class="eyebrow">What We Offer</p>
+    <h2 class="sec-title">CHOOSE YOUR <span>PROGRAM</span></h2>
+  </div>
+  <div class="prog-grid stag inner">
+    <div class="prog-card">
+      <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700&q=85" alt="Strength training" loading="lazy"/>
+      <div class="prog-overlay"></div>
+      <div class="prog-arrow">→</div>
+      <div class="prog-content">
+        <div class="prog-cat">Strength</div>
+        <div class="prog-name">POWERLIFTING</div>
+        <p class="prog-desc">Build raw strength with our structured powerlifting program. Squat, bench, deadlift — coached to perfection.</p>
+      </div>
+    </div>
+    <div class="prog-card">
+      <img src="https://images.unsplash.com/photo-1549060279-7e168fcee0c2?w=700&q=85" alt="HIIT training" loading="lazy"/>
+      <div class="prog-overlay"></div>
+      <div class="prog-arrow">→</div>
+      <div class="prog-content">
+        <div class="prog-cat">Cardio</div>
+        <div class="prog-name">HIIT BURN</div>
+        <p class="prog-desc">High-intensity interval training designed to torch fat, spike your metabolism and leave you feeling unstoppable.</p>
+      </div>
+    </div>
+    <div class="prog-card">
+      <img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=700&q=85" alt="Bodybuilding" loading="lazy"/>
+      <div class="prog-overlay"></div>
+      <div class="prog-arrow">→</div>
+      <div class="prog-content">
+        <div class="prog-cat">Physique</div>
+        <div class="prog-name">BODYBUILDING</div>
+        <p class="prog-desc">Sculpt a competition-ready physique. Hypertrophy-focused training with expert guidance on nutrition and posing.</p>
+      </div>
+    </div>
+    <div class="prog-card">
+      <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=700&q=85" alt="CrossFit" loading="lazy"/>
+      <div class="prog-overlay"></div>
+      <div class="prog-arrow">→</div>
+      <div class="prog-content">
+        <div class="prog-cat">Functional</div>
+        <div class="prog-name">FUNCTIONAL FIT</div>
+        <p class="prog-desc">Improve strength, mobility, coordination and endurance with varied functional movement patterns.</p>
+      </div>
+    </div>
+    <div class="prog-card">
+      <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=700&q=85" alt="Yoga" loading="lazy"/>
+      <div class="prog-overlay"></div>
+      <div class="prog-arrow">→</div>
+      <div class="prog-content">
+        <div class="prog-cat">Recovery</div>
+        <div class="prog-name">YOGA & FLEX</div>
+        <p class="prog-desc">Balance your hard training with deep stretching, mobility work and mindful yoga sessions.</p>
+      </div>
+    </div>
+    <div class="prog-card">
+      <img src="https://images.unsplash.com/photo-1504593811423-6dd665756598?w=700&q=85" alt="Boxing" loading="lazy"/>
+      <div class="prog-overlay"></div>
+      <div class="prog-arrow">→</div>
+      <div class="prog-content">
+        <div class="prog-cat">Combat</div>
+        <div class="prog-name">BOXING FIT</div>
+        <p class="prog-desc">Cardio, strength and mental toughness through boxing technique. No experience needed — just heart.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TRAINERS
+     ============================================================ -->
+<section id="trainers">
+  <div class="trainers-hd reveal">
+    <p class="eyebrow">The Team</p>
+    <h2 class="sec-title">MEET YOUR <span>COACHES</span></h2>
+  </div>
+  <div class="trainers-grid stag inner">
+    <div class="trainer-card">
+      <div class="trainer-img"><img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=400&q=85" alt="Trainer" loading="lazy"/></div>
+      <div class="trainer-info">
+        <div class="trainer-name">MARCUS STEEL</div>
+        <div class="trainer-spec">Powerlifting & Strength</div>
+        <p class="trainer-desc">Former national powerlifting champion. 12 years coaching experience. Will make you lift things you never thought possible.</p>
+        <div class="trainer-social"><a href="#" class="tsoc">IG</a><a href="#" class="tsoc">TW</a></div>
+      </div>
+    </div>
+    <div class="trainer-card">
+      <div class="trainer-img"><img src="https://images.unsplash.com/photo-1609899537878-47b50e0525dc?w=400&q=85" alt="Trainer" loading="lazy"/></div>
+      <div class="trainer-info">
+        <div class="trainer-name">JADE RIVERS</div>
+        <div class="trainer-spec">HIIT & Nutrition</div>
+        <p class="trainer-desc">ISSA certified trainer and nutritionist. Specialises in body recomposition and sustainable fat loss programs.</p>
+        <div class="trainer-social"><a href="#" class="tsoc">IG</a><a href="#" class="tsoc">TW</a></div>
+      </div>
+    </div>
+    <div class="trainer-card">
+      <div class="trainer-img"><img src="https://images.unsplash.com/photo-1622557850710-77c2ed8e3d01?w=400&q=85" alt="Trainer" loading="lazy"/></div>
+      <div class="trainer-info">
+        <div class="trainer-name">DEJI OKAFOR</div>
+        <div class="trainer-spec">Boxing & Functional</div>
+        <p class="trainer-desc">Professional boxing coach with 8 years in the sport. Brings elite-level technique to every session.</p>
+        <div class="trainer-social"><a href="#" class="tsoc">IG</a><a href="#" class="tsoc">TW</a></div>
+      </div>
+    </div>
+    <div class="trainer-card">
+      <div class="trainer-img"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&q=85" alt="Trainer" loading="lazy"/></div>
+      <div class="trainer-info">
+        <div class="trainer-name">SARAH KIM</div>
+        <div class="trainer-spec">Yoga & Mobility</div>
+        <p class="trainer-desc">200-hour certified yoga instructor and physical therapist. Helps athletes recover faster and move better.</p>
+        <div class="trainer-social"><a href="#" class="tsoc">IG</a><a href="#" class="tsoc">TW</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ACHIEVEMENTS
+     ============================================================ -->
+<section id="achievements">
+  <div class="ach-inner">
+    <div class="ach-item reveal">
+      <span class="ach-n" data-target="2400">0</span>
+      <div class="ach-l">Active Members</div>
+    </div>
+    <div class="ach-item reveal">
+      <span class="ach-n" data-target="18">0</span>
+      <div class="ach-l">Expert Trainers</div>
+    </div>
+    <div class="ach-item reveal">
+      <span class="ach-n" data-target="50">0</span>
+      <div class="ach-l">Weekly Classes</div>
+    </div>
+    <div class="ach-item reveal">
+      <span class="ach-n" data-target="9">0</span>
+      <div class="ach-l">Years Operating</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EQUIPMENT
+     ============================================================ -->
+<section id="equipment">
+  <div class="equip-inner inner">
+    <div class="reveal-l">
+      <div class="equip-imgs">
+        <div class="equip-img"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=85" alt="Equipment" loading="lazy"/></div>
+        <div class="equip-img"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&q=85" alt="Weights" loading="lazy"/></div>
+        <div class="equip-img"><img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=400&q=85" alt="Cardio" loading="lazy"/></div>
+      </div>
+    </div>
+    <div class="reveal-r">
+      <p class="eyebrow">The Facility</p>
+      <h2 class="sec-title">WORLD-CLASS <span>EQUIPMENT</span></h2>
+      <div class="red-rule"></div>
+      <div class="equip-list">
+        <div class="equip-item"><div class="equip-item-num">01</div><div class="equip-item-icon">🏋️</div><div><div class="equip-item-name">Free Weights Zone</div><div class="equip-item-desc">Dumbbells 2–100kg, barbells, Olympic plates, racks</div></div></div>
+        <div class="equip-item"><div class="equip-item-num">02</div><div class="equip-item-icon">🚴</div><div><div class="equip-item-name">Cardio Floor</div><div class="equip-item-desc">Treadmills, rowers, bikes, stairclimbers — 40+ machines</div></div></div>
+        <div class="equip-item"><div class="equip-item-num">03</div><div class="equip-item-icon">🥊</div><div><div class="equip-item-name">Combat Zone</div><div class="equip-item-desc">Full boxing ring, heavy bags, speed bags, pads</div></div></div>
+        <div class="equip-item"><div class="equip-item-num">04</div><div class="equip-item-icon">📉</div><div><div class="equip-item-name">Functional Training Area</div><div class="equip-item-desc">Turf, sleds, battle ropes, kettlebells, rigs</div></div></div>
+        <div class="equip-item"><div class="equip-item-num">05</div><div class="equip-item-icon">🧘</div><div><div class="equip-item-name">Stretch & Recovery Studio</div><div class="equip-item-desc">Foam rollers, yoga mats, stretching aids, massage guns</div></div></div>
+        <div class="equip-item"><div class="equip-item-num">06</div><div class="equip-item-icon">🥤</div><div><div class="equip-item-name">Nutrition Bar & Lounge</div><div class="equip-item-desc">Protein shakes, supplements, healthy snacks on-site</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PRICING
+     ============================================================ -->
+<section id="pricing">
+  <div class="price-hd reveal">
+    <p class="eyebrow">Membership Plans</p>
+    <h2 class="sec-title">SIMPLE <span>PRICING</span></h2>
+  </div>
+  <div class="price-grid stag">
+    <div class="price-card">
+      <div class="price-plan">Starter</div>
+      <div class="price-amount"><sup>$</sup>39</div>
+      <div class="price-period">Per month</div>
+      <div class="price-div"></div>
+      <ul class="price-list">
+        <li>Gym Floor Access</li>
+        <li>Cardio Equipment</li>
+        <li>Free Weights Zone</li>
+        <li>2 Group Classes / week</li>
+        <li>Locker Room Access</li>
+      </ul>
+      <button class="price-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
+    </div>
+    <div class="price-card hot">
+      <div class="hot-label">Most Popular</div>
+      <div class="price-plan">Champion</div>
+      <div class="price-amount"><sup>$</sup>79</div>
+      <div class="price-period">Per month</div>
+      <div class="price-div"></div>
+      <ul class="price-list">
+        <li>Full Gym Access 24/7</li>
+        <li>Unlimited Group Classes</li>
+        <li>1x PT Session / month</li>
+        <li>Nutrition Consultation</li>
+        <li>App & Progress Tracking</li>
+        <li>Guest Pass (1 per month)</li>
+        <li>Nutrition Bar Discount 15%</li>
+      </ul>
+      <button class="price-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
+    </div>
+    <div class="price-card">
+      <div class="price-plan">Elite</div>
+      <div class="price-amount"><sup>$</sup>149</div>
+      <div class="price-period">Per month</div>
+      <div class="price-div"></div>
+      <ul class="price-list">
+        <li>Everything in Champion</li>
+        <li>4x PT Sessions / month</li>
+        <li>Custom Training Program</li>
+        <li>Custom Nutrition Plan</li>
+        <li>Weekly Check-ins</li>
+        <li>Priority Class Booking</li>
+        <li>Unlimited Guest Passes</li>
+        <li>Free Merchandise Pack</li>
+      </ul>
+      <button class="price-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     GALLERY
+     ============================================================ -->
+<section id="gallery">
+  <div class="gal-hd reveal">
+    <p class="eyebrow">The Floor</p>
+    <h2 class="sec-title">INSIDE <span>IRONFORGE</span></h2>
+  </div>
+  <div class="gal-grid">
+    <div class="gi"><img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=900&q=85" alt="Gym" loading="lazy"/><div class="gi-ov"><span class="gi-label">Main Gym Floor</span></div></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=500&q=85" alt="Weights" loading="lazy"/><div class="gi-ov"><span class="gi-label">Strength Zone</span></div></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1549060279-7e168fcee0c2?w=500&q=85" alt="HIIT" loading="lazy"/><div class="gi-ov"><span class="gi-label">HIIT Studio</span></div></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=500&q=85" alt="Classes" loading="lazy"/><div class="gi-ov"><span class="gi-label">Group Classes</span></div></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=85" alt="Equipment" loading="lazy"/><div class="gi-ov"><span class="gi-label">Equipment</span></div></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=500&q=85" alt="Training" loading="lazy"/><div class="gi-ov"><span class="gi-label">Personal Training</span></div></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+     ============================================================ -->
+<section id="testimonials">
+  <div class="test-hd reveal">
+    <p class="eyebrow">Member Stories</p>
+    <h2 class="sec-title">REAL <span>RESULTS</span></h2>
+  </div>
+  <div style="overflow:hidden"><div class="test-track" id="testTrack"></div></div>
+</section>
+
+<!-- ============================================================
+     SCHEDULE
+     ============================================================ -->
+<section id="schedule">
+  <div class="sched-hd reveal">
+    <p class="eyebrow">Class Timetable</p>
+    <h2 class="sec-title">WEEKLY <span>SCHEDULE</span></h2>
+  </div>
+  <div class="sched-days" id="schedDays"></div>
+  <div class="sched-table" id="schedTable"></div>
+</section>
+
+<!-- ============================================================
+     CONTACT / JOIN
+     ============================================================ -->
+<section id="contact">
+  <div class="contact-inner inner">
+    <div class="reveal-l">
+      <p class="eyebrow">Get In Touch</p>
+      <h2 class="sec-title">START YOUR <span>JOURNEY</span></h2>
+      <div class="red-rule"></div>
+      <p>Ready to stop making excuses and start making progress? Fill in the form and we'll contact you within 24 hours to get you set up with a <strong style="color:var(--white)">free 7-day trial</strong>.</p>
+      <ul class="contact-details">
+        <li><span class="cd-icon">📍</span><span class="cd-text">18 Iron Works Road, Wuse 2, Abuja FCT</span></li>
+        <li><span class="cd-icon">📞</span><span class="cd-text">+234 (0) 803 000 1234</span></li>
+        <li><span class="cd-icon">✉️</span><span class="cd-text">info@ironforgeabuja.com</span></li>
+        <li><span class="cd-icon">🕐</span><span class="cd-text">Mon–Fri: 5am – 11pm<br>Sat–Sun: 6am – 10pm</span></li>
+      </ul>
+      <div class="contact-socials">
+        <a href="#" class="csoc">IG</a>
+        <a href="#" class="csoc">FB</a>
+        <a href="#" class="csoc">TK</a>
+        <a href="#" class="csoc">YT</a>
+      </div>
+    </div>
+    <div class="join-form-wrap reveal-r">
+      <form class="join-form" id="joinForm" onsubmit="submitJoin(event)">
+        <div class="form-row">
+          <div class="fg"><label>Full Name *</label><input type="text" name="name" placeholder="John Obi" required/></div>
+          <div class="fg"><label>Phone *</label><input type="tel" name="phone" placeholder="+234 800 000 0000" required/></div>
+        </div>
+        <div class="fg"><label>Email Address *</label><input type="email" name="email" placeholder="john@example.com" required/></div>
+        <div class="fg"><label>Fitness Goal *</label>
+          <select name="goal" required>
+            <option value="" disabled selected>What do you want to achieve?</option>
+            <option>Lose Weight & Burn Fat</option>
+            <option>Build Muscle & Strength</option>
+            <option>Improve Fitness & Endurance</option>
+            <option>Athletic Performance</option>
+            <option>General Health & Wellbeing</option>
+            <option>Competition Prep</option>
+          </select>
+        </div>
+        <div class="fg"><label>Membership Interest *</label>
+          <select name="plan" required>
+            <option value="" disabled selected>Select a plan</option>
+            <option>Starter — $39/mo</option>
+            <option>Champion — $79/mo</option>
+            <option>Elite — $149/mo</option>
+            <option>Day Pass</option>
+            <option>Not Sure Yet</option>
+          </select>
+        </div>
+        <div class="fg"><label>Experience Level</label>
+          <select name="level">
+            <option>Complete Beginner</option>
+            <option>Some Experience</option>
+            <option>Intermediate</option>
+            <option>Advanced / Competitive</option>
+          </select>
+        </div>
+        <div class="fg"><label>Message / Questions</label>
+          <textarea name="message" rows="3" placeholder="Anything specific you want to know..."></textarea>
+        </div>
+        <button type="submit" class="form-submit" id="joinSubmit">Claim Free 7-Day Trial →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo-wrap">
+        <div class="footer-logo-bar"></div>
+        <div class="footer-logo-text">IRONFORGE</div>
+      </div>
+      <p class="footer-desc">Where champions are built. Premium fitness facility in the heart of Abuja since 2015.</p>
+      <div class="footer-socs">
+        <a href="#" class="footer-soc">IG</a>
+        <a href="#" class="footer-soc">FB</a>
+        <a href="#" class="footer-soc">TK</a>
+        <a href="#" class="footer-soc">YT</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigate</div>
+      <ul class="footer-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#trainers">Trainers</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#contact">Join Now</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Programs</div>
+      <ul class="footer-links">
+        <li><a href="#">Powerlifting</a></li>
+        <li><a href="#">HIIT Burn</a></li>
+        <li><a href="#">Bodybuilding</a></li>
+        <li><a href="#">Functional Fit</a></li>
+        <li><a href="#">Boxing Fit</a></li>
+        <li><a href="#">Yoga & Flex</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Visit Us</div>
+      <ul class="footer-links">
+        <li><a href="#">18 Iron Works Road</a></li>
+        <li><a href="#">Wuse 2, Abuja FCT</a></li>
+        <li><a href="#">+234 (0) 803 000 1234</a></li>
+        <li><a href="#">info@ironforgeabuja.com</a></li>
+        <li><a href="#">Mon–Fri: 5am – 11pm</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 IRONFORGE Gym. All rights reserved.</span>
+    <span>Built for those who never stop pushing</span>
+  </div>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+// ── LOADER ────────────────────────────────────────────────────
+let pct=0;
+const ldPct=document.getElementById('ldPercent');
+const ldInterval=setInterval(()=>{
+  pct+=Math.random()*15;
+  if(pct>=100){pct=100;clearInterval(ldInterval);}
+  ldPct.textContent=Math.floor(pct)+'%';
+},120);
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('done'),2500));
+
+// ── CURSOR ────────────────────────────────────────────────────
+const cdot=document.getElementById('cdot'),cring=document.getElementById('cring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cdot.style.left=mx+'px';cdot.style.top=my+'px';});
+(function ar(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;cring.style.left=rx+'px';cring.style.top=ry+'px';requestAnimationFrame(ar);})();
+document.querySelectorAll('a,button,.prog-card,.gi,.test-card,.price-card,.trainer-card,input,select,textarea').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('ch'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('ch'));
+});
+
+// ── NAVBAR ────────────────────────────────────────────────────
+window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60));
+
+// ── HAMBURGER ─────────────────────────────────────────────────
+const hb=document.getElementById('hb'),mm=document.getElementById('mobMenu');
+hb.addEventListener('click',()=>{hb.classList.toggle('open');mm.classList.toggle('open');document.body.style.overflow=mm.classList.contains('open')?'hidden':'';});
+document.querySelectorAll('.ml').forEach(l=>l.addEventListener('click',()=>{hb.classList.remove('open');mm.classList.remove('open');document.body.style.overflow='';}));
+
+// ── SCROLL REVEAL ─────────────────────────────────────────────
+const ro=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');}),{threshold:.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r,.stag').forEach(el=>ro.observe(el));
+
+// ── COUNTERS ──────────────────────────────────────────────────
+function animCount(el,target,dur=1600){
+  let s=0;const step=target/(dur/16);
+  const t=setInterval(()=>{s+=step;if(s>=target){el.textContent=target.toLocaleString();clearInterval(t);return;}el.textContent=Math.floor(s).toLocaleString();},16);
+}
+const cObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('[data-target]').forEach(el=>animCount(el,parseInt(el.dataset.target)));cObs.disconnect();}});
+},{threshold:.4});
+const hs=document.querySelector('.hero-stats');if(hs)cObs.observe(hs);
+const achObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-target]').forEach(el=>animCount(el,parseInt(el.dataset.target)));achObs.disconnect();}});
+},{threshold:.4});
+const ach=document.getElementById('achievements');if(ach)achObs.observe(ach);
+
+// ── TICKER ────────────────────────────────────────────────────
+const tItems=['Powerlifting','HIIT Burn','Bodybuilding','Boxing Fit','Functional Training','Yoga & Flex','Personal Training','Nutrition Coaching','24/7 Access','Premium Equipment'];
+const tt=document.getElementById('tickerTrack');
+[...tItems,...tItems].forEach(i=>{tt.innerHTML+=`<div class="ticker-item">${i}<span class="ticker-sep">◆</span></div>`;});
+
+// ── TESTIMONIALS ───────────────────────────────────────────────
+const testData=[
+  {text:'I have tried four gyms in Abuja over the past 3 years. IRONFORGE is in a completely different league. The coaches actually give a damn, the equipment is always maintained and the results speak for themselves.',name:'Emeka O.',role:'Member for 2 Years',av:'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80'},
+  {text:'Lost 18kg in 5 months with the Champion membership. Marcus designed my entire program and checked in every week. I was not expecting that level of attention at a gym.',name:'Blessing A.',role:'Transformation Member',av:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80'},
+  {text:'The boxing classes with Deji are absolutely incredible. I came in for fitness and left genuinely loving the sport. Saturday HIIT sessions are the best part of my week now.',name:'Tunde M.',role:'Boxing Class Regular',av:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80'},
+  {text:'As an athlete preparing for nationals, I needed a facility that could match my training demands. IRONFORGE has everything. The powerlifting setup is world class.',name:'Amaka I.',role:'Competitive Athlete',av:'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80'},
+  {text:'Joined with zero gym experience six months ago. Sarah eased me in with yoga and mobility, Marcus built my strength program gradually. I am a completely different person now.',name:'David C.',role:'Beginner Transformation',av:'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&q=80'},
+];
+(function buildTests(){
+  const track=document.getElementById('testTrack');
+  [...testData,...testData].forEach(t=>{
+    track.innerHTML+=`<div class="test-card">
+      <div class="test-stars">★ ★ ★ ★ ★</div>
+      <div class="test-quote">"</div>
+      <p class="test-text">${t.text}</p>
+      <div class="test-author">
+        <div class="test-av"><img src="${t.av}" alt="${t.name}" loading="lazy"/></div>
+        <div><div class="test-name">${t.name}</div><div class="test-role">${t.role}</div></div>
+      </div>
+    </div>`;
+  });
+})();
+
+// ── SCHEDULE ──────────────────────────────────────────────────
+const schedData={
+  monday:[
+    {time:'6:00 AM',name:'Morning HIIT',sub:'60 min',trainer:'Jade Rivers',spots:'Open',status:'open'},
+    {time:'9:00 AM',name:'Yoga & Flex',sub:'45 min',trainer:'Sarah Kim',spots:'Open',status:'open'},
+    {time:'12:00 PM',name:'Powerlifting',sub:'90 min',trainer:'Marcus Steel',spots:'3 Left',status:'few'},
+    {time:'5:30 PM',name:'Boxing Fit',sub:'60 min',trainer:'Deji Okafor',spots:'Open',status:'open'},
+    {time:'7:00 PM',name:'Functional Fit',sub:'60 min',trainer:'Jade Rivers',spots:'Full',status:'full'},
+  ],
+  tuesday:[
+    {time:'6:00 AM',name:'Powerlifting',sub:'90 min',trainer:'Marcus Steel',spots:'Open',status:'open'},
+    {time:'10:00 AM',name:'Morning HIIT',sub:'60 min',trainer:'Jade Rivers',spots:'Open',status:'open'},
+    {time:'12:00 PM',name:'Boxing Fit',sub:'60 min',trainer:'Deji Okafor',spots:'Open',status:'open'},
+    {time:'6:00 PM',name:'Bodybuilding',sub:'90 min',trainer:'Marcus Steel',spots:'2 Left',status:'few'},
+    {time:'7:30 PM',name:'Yoga & Flex',sub:'45 min',trainer:'Sarah Kim',spots:'Open',status:'open'},
+  ],
+  wednesday:[
+    {time:'6:00 AM',name:'Morning HIIT',sub:'60 min',trainer:'Jade Rivers',spots:'Open',status:'open'},
+    {time:'9:00 AM',name:'Functional Fit',sub:'60 min',trainer:'Jade Rivers',spots:'Open',status:'open'},
+    {time:'12:00 PM',name:'Yoga & Flex',sub:'45 min',trainer:'Sarah Kim',spots:'Open',status:'open'},
+    {time:'5:30 PM',name:'Powerlifting',sub:'90 min',trainer:'Marcus Steel',spots:'Full',status:'full'},
+    {time:'7:00 PM',name:'Boxing Fit',sub:'60 min',trainer:'Deji Okafor',spots:'Open',status:'open'},
+  ],
+  thursday:[
+    {time:'6:00 AM',name:'Boxing Fit',sub:'60 min',trainer:'Deji Okafor',spots:'Open',status:'open'},
+    {time:'10:00 AM',name:'Yoga & Flex',sub:'45 min',trainer:'Sarah Kim',spots:'Open',status:'open'},
+    {time:'12:00 PM',name:'Morning HIIT',sub:'60 min',trainer:'Jade Rivers',spots:'4 Left',status:'few'},
+    {time:'6:00 PM',name:'Functional Fit',sub:'60 min',trainer:'Jade Rivers',spots:'Open',status:'open'},
+    {time:'7:30 PM',name:'Powerlifting',sub:'90 min',trainer:'Marcus Steel',spots:'Open',status:'open'},
+  ],
+  friday:[
+    {time:'6:00 AM',name:'Morning HIIT',sub:'60 min',trainer:'Jade Rivers',spots:'Open',status:'open'},
+    {time:'9:00 AM',name:'Bodybuilding',sub:'90 min',trainer:'Marcus Steel',spots:'Open',status:'open'},
+    {time:'12:00 PM',name:'Boxing Fit',sub:'60 min',trainer:'Deji Okafor',spots:'2 Left',status:'few'},
+    {time:'5:30 PM',name:'Yoga & Flex',sub:'45 min',trainer:'Sarah Kim',spots:'Open',status:'open'},
+    {time:'7:00 PM',name:'Functional Fit',sub:'60 min',trainer:'Jade Rivers',spots:'Full',status:'full'},
+  ],
+  saturday:[
+    {time:'7:00 AM',name:'Saturday HIIT',sub:'75 min',trainer:'Jade Rivers',spots:'Open',status:'open'},
+    {time:'9:00 AM',name:'Powerlifting',sub:'90 min',trainer:'Marcus Steel',spots:'Open',status:'open'},
+    {time:'11:00 AM',name:'Boxing Fit',sub:'60 min',trainer:'Deji Okafor',spots:'Open',status:'open'},
+    {time:'2:00 PM',name:'Yoga & Flex',sub:'45 min',trainer:'Sarah Kim',spots:'Open',status:'open'},
+  ],
+};
+const days=['monday','tuesday','wednesday','thursday','friday','saturday'];
+let activeDay='monday';
+function renderDays(){
+  const el=document.getElementById('schedDays');
+  el.innerHTML=days.map(d=>`<button class="day-btn ${d===activeDay?'active':''}" onclick="switchDay('${d}',this)">${d.charAt(0).toUpperCase()+d.slice(1)}</button>`).join('');
+}
+function switchDay(d,btn){
+  activeDay=d;
+  document.querySelectorAll('.day-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderSchedule(d);
+}
+function renderSchedule(day){
+  const rows=schedData[day]||[];
+  const statusClass={open:'spots-open',few:'spots-few',full:'spots-full'};
+  document.getElementById('schedTable').innerHTML=`
+    <div class="sched-row header">
+      <div class="sched-head-txt">Time</div>
+      <div class="sched-head-txt">Class</div>
+      <div class="sched-head-txt">Trainer</div>
+      <div class="sched-head-txt">Spots</div>
+    </div>
+    ${rows.map(r=>`
+    <div class="sched-row">
+      <div class="sched-time">${r.time}</div>
+      <div><div class="sched-class">${r.name}</div><div class="sched-class-sub">${r.sub}</div></div>
+      <div class="sched-trainer">${r.trainer}</div>
+      <div class="sched-spots ${statusClass[r.status]}">${r.spots}</div>
+    </div>`).join('')}`;
+}
+renderDays();renderSchedule(activeDay);
+
+// ── LIGHTBOX ───────────────────────────────────────────────────
+document.querySelectorAll('.gi img').forEach(img=>{
+  img.addEventListener('click',()=>{
+    document.getElementById('lb-img').src=img.src;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow='hidden';
+  });
+});
+document.getElementById('lightbox').addEventListener('click',e=>{if(e.target===e.currentTarget)closeLB();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLB();});
+function closeLB(){document.getElementById('lightbox').classList.remove('open');document.body.style.overflow='';}
+
+// ── JOIN FORM ─────────────────────────────────────────────────
+async function submitJoin(e){
+  e.preventDefault();
+  const btn=document.getElementById('joinSubmit');
+  btn.disabled=true;btn.textContent='Submitting...';
+  const fd=new FormData(e.target);
+  const body=Object.fromEntries(fd.entries());
+  await new Promise(r=>setTimeout(r,1200));
+  showToast('Welcome to IRONFORGE! 💪',`${body.name}, your free 7-day trial is confirmed. We'll call you within 24 hours to schedule your first session.`);
+  e.target.reset();
+  btn.disabled=false;btn.textContent='Claim Free 7-Day Trial →';
+}
+
+// ── TOAST ─────────────────────────────────────────────────────
+let toastTimer;
+function showToast(title,msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toast-title').textContent=title;
+  document.getElementById('toast-msg').textContent=msg;
+  t.classList.add('show');clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),5500);
+}
+
+// ── DATE MIN / IMAGE FALLBACK ──────────────────────────────────
+document.querySelectorAll('img').forEach(img=>{
+  img.addEventListener('error',function(){
+    this.style.display='none';
+    const wrap=this.closest('.gi,.about-main-img,.about-float-img,.equip-img,.prog-card,.trainer-img,.test-av');
+    if(wrap&&!wrap.querySelector('.img-fb')){
+      wrap.style.background='linear-gradient(135deg,#141414,#1a1a1a)';
+      const fb=document.createElement('div');
+      fb.className='img-fb';
+      fb.style.cssText='position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3rem;opacity:.15;';
+      fb.textContent='🏋️';
+      wrap.style.position='relative';
+      wrap.appendChild(fb);
+    }
+  });
+});
+</script>
+</body>
+</html>
